@@ -1,4 +1,9 @@
-"""FastAPI service: POST a PDF to /upload, POST an Arabic question to /ask."""
+"""FastAPI service: POST a PDF to /upload, POST a question to /ask.
+
+Both endpoints are language-agnostic: an Arabic PDF with Arabic questions and an
+English PDF with English questions go through the same code path, and the
+answer reports which language it answered in.
+"""
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
@@ -12,7 +17,11 @@ from .answer import Answer
 from .optional import maybe_embedder, maybe_generator
 from .pipeline import Assistant, DocumentInfo, DocumentNotFound
 
-SAMPLE_PDF = Path(__file__).resolve().parent.parent / "data" / "sample" / "nile_hr_policy_ar.pdf"
+SAMPLE_DIR = Path(__file__).resolve().parent.parent / "data" / "sample"
+SAMPLE_PDFS = (
+    SAMPLE_DIR / "nile_hr_policy_ar.pdf",
+    SAMPLE_DIR / "nile_hr_policy_en.pdf",
+)
 MAX_UPLOAD_BYTES = 25 * 1024 * 1024
 
 assistant = Assistant(embedder=maybe_embedder(), generator=maybe_generator())
@@ -20,19 +29,24 @@ assistant = Assistant(embedder=maybe_embedder(), generator=maybe_generator())
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    """Load the bundled sample so /ask works the moment the service starts."""
-    if SAMPLE_PDF.exists():
-        try:
-            assistant.add_pdf_file(SAMPLE_PDF)
-        except Exception:  # noqa: BLE001 - the sample is a convenience, not a requirement
-            pass
+    """Load the bundled samples so /ask works the moment the service starts."""
+    for path in SAMPLE_PDFS:
+        if path.exists():
+            try:
+                assistant.add_pdf_file(path)
+            except Exception:  # noqa: BLE001 - the samples are a convenience, not a requirement
+                pass
     yield
 
 
 app = FastAPI(
     title="Arabic Doc Assistant",
-    version="1.0.0",
-    description="Ask an Arabic question about an Arabic PDF and get an answer with page citations.",
+    version="1.1.0",
+    description=(
+        "Ask a question about an Arabic or English PDF and get an answer with "
+        "document, page and quoted-span citations. Bilingual: Arabic "
+        "normalisation and English tokenisation run through the same pipeline."
+    ),
     lifespan=lifespan,
 )
 
@@ -44,6 +58,7 @@ class UploadResponse(BaseModel):
     chunks: int
     extractor: str
     bytes: int
+    language: str
 
     @classmethod
     def from_info(cls, info: DocumentInfo) -> "UploadResponse":
@@ -54,11 +69,20 @@ class UploadResponse(BaseModel):
             chunks=info.chunks,
             extractor=info.extractor,
             bytes=info.bytes,
+            language=info.language,
         )
 
 
 class AskRequest(BaseModel):
-    question: str = Field(..., min_length=1, max_length=1000, examples=["كم يوم إجازة سنوية يستحق الموظف؟"])
+    question: str = Field(
+        ...,
+        min_length=1,
+        max_length=1000,
+        examples=[
+            "كم يوم إجازة سنوية يستحق الموظف؟",
+            "How many days of annual leave do I get?",
+        ],
+    )
     document_id: str | None = Field(None, description="Omit to search every uploaded document")
     top_k: int = Field(3, ge=1, le=10)
 
@@ -80,6 +104,7 @@ class AnswerResponse(BaseModel):
     coverage: float
     score: float
     latency_ms: float
+    language: str
 
     @classmethod
     def from_answer(cls, answer: Answer) -> "AnswerResponse":
@@ -92,12 +117,14 @@ class AnswerResponse(BaseModel):
             coverage=round(answer.coverage, 3),
             score=round(answer.score, 3),
             latency_ms=answer.latency_ms,
+            language=answer.language,
         )
 
 
 class HealthResponse(BaseModel):
     status: str
     documents: int
+    languages: list[str]
     embedder: str | None
     generator: bool
 
@@ -113,6 +140,7 @@ async def health() -> HealthResponse:
     return HealthResponse(
         status="ok",
         documents=len(documents),
+        languages=sorted({info.language for info in documents}),
         embedder=getattr(assistant.embedder, "name", None),
         generator=assistant.generator is not None,
     )

@@ -65,28 +65,33 @@ MIN_REFLOW_CHARS = 45
 
 
 def _reflow(lines: list[str]) -> list[str]:
-    """Join hard-wrapped lines back into paragraphs."""
+    """Join hard-wrapped lines back into paragraphs.
+
+    A PDF hard-wraps every visual line, so a line break is usually not a real
+    break. Two signals decide it: a line that ends with terminal punctuation
+    closes what came before it, and a line shorter than ``MIN_REFLOW_CHARS`` is a
+    heading, which closes it too. Anything else that ends without punctuation is
+    a sentence the PDF wrapped, and the break is dropped even when the extractor
+    put a blank line in the middle of the sentence (poppler does this whenever
+    the wrap lands on a new block). Getting this wrong truncates the quote a
+    citation carries, so it is worth the care.
+    """
     out: list[str] = []
     for raw in lines:
         line = raw.strip()
         if not line:
-            out.append("")
             continue
-        if (
-            out and not out[-1] and len(out) >= 2
-            and out[-2].endswith("-") and line[:1].isalnum()
-        ):
-            out.pop()
-            out[-1] = out[-1] + line
-            continue
-        if out and out[-1] and len(out[-1]) >= MIN_REFLOW_CHARS and not out[-1].endswith(_TERMINAL):
-            if out[-1].endswith("-") and line[:1].isalnum():
-                # keep every character of the source, just drop the line break
-                out[-1] = out[-1] + line
-            else:
-                out[-1] = out[-1] + " " + line
-        else:
+        if not out:
             out.append(line)
+            continue
+        previous = out[-1]
+        if previous.endswith(_TERMINAL) or len(previous) < MIN_REFLOW_CHARS:
+            out.append(line)
+        elif previous.endswith("-") and line[:1].isalnum():
+            # keep every character of the source, just drop the line break
+            out[-1] = previous + line
+        else:
+            out[-1] = previous + " " + line
     return out
 
 

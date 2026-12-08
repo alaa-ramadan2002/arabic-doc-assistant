@@ -1,7 +1,9 @@
 """Split page text into sentence-sized chunks that keep their character offsets.
 
 Offsets are the whole point: a citation has to point at an exact span of the
-original page so the UI can highlight it.
+original page so the UI can highlight it. Each chunk also carries the language
+its text is written in, so retrieval can prefer a chunk in the language the
+question was asked in.
 """
 from __future__ import annotations
 
@@ -9,9 +11,9 @@ import re
 from dataclasses import dataclass
 
 from .extract import ExtractedDocument
+from .lang import LETTER, detect
 
 _SENTENCE_BREAK = re.compile(r"(?<=[.!?؟؛;])\s+|\n+")
-_ARABIC_LETTER = re.compile(r"[\u0620-\u06ff]")
 
 
 @dataclass(frozen=True)
@@ -22,6 +24,7 @@ class Chunk:
     text: str
     start: int
     end: int
+    language: str = "ar"
 
 
 def split_sentences(text: str) -> list[tuple[int, int]]:
@@ -59,7 +62,7 @@ def build_chunks(
             while end > start and text[end - 1].isspace():
                 end -= 1
             body = text[start:end]
-            if len(_ARABIC_LETTER.findall(body)) >= min_letters:
+            if len(LETTER.findall(body)) >= min_letters:
                 chunks.append(
                     Chunk(
                         id=f"{document.name}#p{page.number}#c{len(chunks)}",
@@ -68,6 +71,7 @@ def build_chunks(
                         text=body,
                         start=start,
                         end=end,
+                        language=detect(body),
                     )
                 )
             buffer.clear()

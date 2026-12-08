@@ -1,504 +1,1464 @@
 {
-  "summary": {
-    "document": "data/sample/nile_hr_policy_ar.pdf",
-    "pages": 7,
-    "chunks": 18,
-    "extractor": "poppler",
-    "questions": 21,
-    "answerable": 17,
-    "recall": {
-      "@1": 1.0,
-      "@3": 1.0,
-      "@5": 1.0
-    },
-    "mrr": 1.0,
-    "citation_page_accuracy": 1.0,
-    "abstention_accuracy": 1.0,
-    "index_build_ms": 19.3
-  },
-  "rows": [
-    {
-      "id": "q01",
-      "question": "كم يوم إجازة سنوية يستحق الموظف؟",
-      "gold_page": 3,
-      "answerable": true,
-      "retrieved_pages": [
-        3,
-        4,
-        3,
-        7,
-        4
-      ],
-      "answer": "يستحق الموظف إجازة سنوية مدفوعة الأجر مقدارها ثلاثون (٣٠) يومًا لكل سنة خدمة كاملة.",
-      "recall": {
-        "@1": 1,
-        "@3": 1,
-        "@5": 1
+  "suites": {
+    "ar": {
+      "summary": {
+        "document": "data/sample/nile_hr_policy_ar.pdf",
+        "language": "ar",
+        "document_language": "ar",
+        "pages": 7,
+        "chunks": 16,
+        "extractor": "poppler",
+        "questions": 21,
+        "answerable": 17,
+        "recall": {
+          "@1": 1.0,
+          "@3": 1.0,
+          "@5": 1.0
+        },
+        "mrr": 1.0,
+        "citation_page_accuracy": 1.0,
+        "abstention_accuracy": 1.0,
+        "index_build_ms": 15.4
       },
-      "mrr": 1.0,
-      "found": true,
-      "cited_page": 3,
-      "quote": "يستحق الموظف إجازة سنوية مدفوعة الأجر مقدارها ثلاثون (٣٠) يومًا لكل سنة خدمة كاملة."
+      "rows": [
+        {
+          "id": "q01",
+          "question": "كم يوم إجازة سنوية يستحق الموظف؟",
+          "gold_page": 3,
+          "answerable": true,
+          "retrieved_pages": [
+            3,
+            4,
+            3,
+            7,
+            4
+          ],
+          "answer": "يستحق الموظف إجازة سنوية مدفوعة الأجر مقدارها ثلاثون (٣٠) يومًا لكل سنة خدمة كاملة.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "ar",
+          "cited_page": 3,
+          "quote": "يستحق الموظف إجازة سنوية مدفوعة الأجر مقدارها ثلاثون (٣٠) يومًا لكل سنة خدمة كاملة."
+        },
+        {
+          "id": "q02",
+          "question": "ما الحد الأقصى لأيام الإجازة التي يمكن ترحيلها إلى السنة التالية؟",
+          "gold_page": 3,
+          "answerable": true,
+          "retrieved_pages": [
+            3,
+            4,
+            3,
+            7,
+            4
+          ],
+          "answer": "لا يجوز ترحيل أكثر من خمسة (٥) أيام إلى السنة التالية، وُتلغى الأيام الزائدة دون تعويض.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "ar",
+          "cited_page": 3,
+          "quote": "لا يجوز ترحيل أكثر من خمسة (٥) أيام إلى السنة التالية، وُتلغى الأيام الزائدة دون تعويض."
+        },
+        {
+          "id": "q03",
+          "question": "قبل كم يوم يجب تقديم طلب الإجازة السنوية؟",
+          "gold_page": 3,
+          "answerable": true,
+          "retrieved_pages": [
+            3,
+            4,
+            4,
+            7,
+            3
+          ],
+          "answer": "يجب تقديم طلب الإجازة السنوية قبل أربعة عشر (١٤) يومًا على الأقل من تاريخ البدء.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "ar",
+          "cited_page": 3,
+          "quote": "يجب تقديم طلب الإجازة السنوية قبل أربعة عشر (١٤) يومًا على الأقل من تاريخ البدء."
+        },
+        {
+          "id": "q04",
+          "question": "كم يوماً يمكنني العمل عن بعد في الأسبوع؟",
+          "gold_page": 2,
+          "answerable": true,
+          "retrieved_pages": [
+            2,
+            2,
+            1,
+            2,
+            3
+          ],
+          "answer": "يسمح للموظف بالعمل عن بعد لمدة ثلاثة أيام في الأسبوع بشرط موافقة المدير المباشر مسبقًا.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "ar",
+          "cited_page": 2,
+          "quote": "يسمح للموظف بالعمل عن بعد لمدة ثلاثة أيام في الأسبوع بشرط موافقة المدير المباشر مسبقًا."
+        },
+        {
+          "id": "q05",
+          "question": "ما هي ساعات العمل الرسمية؟",
+          "gold_page": 2,
+          "answerable": true,
+          "retrieved_pages": [
+            2,
+            2,
+            2,
+            5,
+            1
+          ],
+          "answer": "ساعات العمل الرسمية من التاسعة صباحًا حتى الخامسة مساًء، من الأحد إلى الخميس، ويوم الجمعة عطلة أسبوعية.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "ar",
+          "cited_page": 2,
+          "quote": "ساعات العمل الرسمية من التاسعة صباحًا حتى الخامسة مساًء، من الأحد إلى الخميس، ويوم الجمعة عطلة أسبوعية."
+        },
+        {
+          "id": "q06",
+          "question": "متى تبدأ ساعات العمل في شهر رمضان؟",
+          "gold_page": 2,
+          "answerable": true,
+          "retrieved_pages": [
+            2,
+            2,
+            2,
+            5,
+            1
+          ],
+          "answer": "في شهر رمضان تبدأ ساعات العمل في العاشرة صباحًا وتنتهي في الثانية بعد الظهر.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "ar",
+          "cited_page": 2,
+          "quote": "في شهر رمضان تبدأ ساعات العمل في العاشرة صباحًا وتنتهي في الثانية بعد الظهر."
+        },
+        {
+          "id": "q07",
+          "question": "خلال كم ساعة يجب الإبلاغ عن حادث أمني؟",
+          "gold_page": 6,
+          "answerable": true,
+          "retrieved_pages": [
+            6,
+            4,
+            7,
+            5,
+            2
+          ],
+          "answer": "يجب الإبلاغ عن أي حادث أمني أو اشتباه في تسريب بيانات إلى فريق أمن المعلومات خلال أربع وعشرين (٢٤) ساعة من اكتشافه.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "ar",
+          "cited_page": 6,
+          "quote": "يجب الإبلاغ عن أي حادث أمني أو اشتباه في تسريب بيانات إلى فريق أمن المعلومات خلال أربع وعشرين (٢٤) ساعة من اكتشافه."
+        },
+        {
+          "id": "q08",
+          "question": "كم حرفاً يجب أن تتكون منه كلمة المرور؟",
+          "gold_page": 6,
+          "answerable": true,
+          "retrieved_pages": [
+            6,
+            2,
+            7,
+            4,
+            5
+          ],
+          "answer": "يجب أن تتكّو ن كلمة المرور من أربعة عشر (١٤) حرفًا على الأقل وأن تغَّير كل تسعين (٩٠) يومًا.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "ar",
+          "cited_page": 6,
+          "quote": "يجب أن تتكّو ن كلمة المرور من أربعة عشر (١٤) حرفًا على الأقل وأن تغَّير كل تسعين (٩٠) يومًا."
+        },
+        {
+          "id": "q09",
+          "question": "ما سقف مصروفات السفر المحلي؟",
+          "gold_page": 5,
+          "answerable": true,
+          "retrieved_pages": [
+            5,
+            5,
+            3,
+            6,
+            4
+          ],
+          "answer": "سقف مصروفات السفر المحلي خمسة آلاف (٥٠٠٠) جنيه مصري لكل رحلة، ويشمل ذلك الإقامة والانتقالات.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "ar",
+          "cited_page": 5,
+          "quote": "سقف مصروفات السفر المحلي خمسة آلاف (٥٠٠٠) جنيه مصري لكل رحلة، ويشمل ذلك الإقامة والانتقالات."
+        },
+        {
+          "id": "q10",
+          "question": "كم بدل الإقامة في القاهرة الكبرى لليلة الواحدة؟",
+          "gold_page": 5,
+          "answerable": true,
+          "retrieved_pages": [
+            5,
+            2,
+            5,
+            6,
+            4
+          ],
+          "answer": "يصرف بدل الإقامة في القاهرة الكبرى بمقدار ألف (١٠٠٠) جنيه لليلة الواحدة.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "ar",
+          "cited_page": 5,
+          "quote": "يصرف بدل الإقامة في القاهرة الكبرى بمقدار ألف (١٠٠٠) جنيه لليلة الواحدة."
+        },
+        {
+          "id": "q11",
+          "question": "كم مدة إجازة الوضع؟",
+          "gold_page": 4,
+          "answerable": true,
+          "retrieved_pages": [
+            4,
+            4,
+            3,
+            2,
+            3
+          ],
+          "answer": "تستحق الموظفة إجازة وضع مدتها تسعون (٩٠) يومًا مدفوعة الأجر.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "ar",
+          "cited_page": 4,
+          "quote": "تستحق الموظفة إجازة وضع مدتها تسعون (٩٠) يومًا مدفوعة الأجر."
+        },
+        {
+          "id": "q12",
+          "question": "كم عدد أيام إجازة الزواج؟",
+          "gold_page": 4,
+          "answerable": true,
+          "retrieved_pages": [
+            4,
+            3,
+            3,
+            4,
+            2
+          ],
+          "answer": "تمنح إجازة زواج سبعة أيام تستخدم خلال ثلاثة أشهر من تاريخ العقد.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "ar",
+          "cited_page": 4,
+          "quote": "تمنح إجازة زواج سبعة أيام تستخدم خلال ثلاثة أشهر من تاريخ العقد."
+        },
+        {
+          "id": "q13",
+          "question": "ما ميزانية التدريب السنوية لكل موظف؟",
+          "gold_page": 7,
+          "answerable": true,
+          "retrieved_pages": [
+            7,
+            3,
+            7,
+            3,
+            5
+          ],
+          "answer": "رصدت الشركة ميزانية سنوية للتدريب مقدارها عشرة آلاف (١٠٠٠٠) جنيه لكل موظف.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "ar",
+          "cited_page": 7,
+          "quote": "رصدت الشركة ميزانية سنوية للتدريب مقدارها عشرة آلاف (١٠٠٠٠) جنيه لكل موظف."
+        },
+        {
+          "id": "q14",
+          "question": "كيف أتواصل مع إدارة الموارد البشرية؟",
+          "gold_page": 7,
+          "answerable": true,
+          "retrieved_pages": [
+            7,
+            1,
+            7,
+            1,
+            2
+          ],
+          "answer": "للاستفسار عن أي بند في هذا الدليلُ، يرجى التواصل مع إدارة الموارد البشرية على البريد hr@nile-tech.example أو على الرقم .١٩٨٧٦ صفحة 7 من 7",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "ar",
+          "cited_page": 7,
+          "quote": "للاستفسار عن أي بند في هذا الدليلُ، يرجى التواصل مع إدارة الموارد البشرية على البريد hr@nile-tech.example أو على الرقم .١٩٨٧٦ صفحة 7 من 7"
+        },
+        {
+          "id": "q15",
+          "question": "ما هي عاصمة اليابان؟",
+          "gold_page": null,
+          "answerable": false,
+          "retrieved_pages": [
+            3,
+            4,
+            6,
+            2,
+            1
+          ],
+          "answer": "لم أجد إجابة عن هذا السؤال في المستند.",
+          "recall": {
+            "@1": null,
+            "@3": null,
+            "@5": null
+          },
+          "mrr": null,
+          "found": false,
+          "language": "ar",
+          "cited_page": null,
+          "quote": null
+        },
+        {
+          "id": "q16",
+          "question": "كم سعر برميل النفط اليوم؟",
+          "gold_page": null,
+          "answerable": false,
+          "retrieved_pages": [
+            1,
+            1,
+            6,
+            2,
+            3
+          ],
+          "answer": "لم أجد إجابة عن هذا السؤال في المستند.",
+          "recall": {
+            "@1": null,
+            "@3": null,
+            "@5": null
+          },
+          "mrr": null,
+          "found": false,
+          "language": "ar",
+          "cited_page": null,
+          "quote": null
+        },
+        {
+          "id": "q17",
+          "question": "هل تسمح الشركة باصطحاب الحيوانات الأليفة إلى المكتب؟",
+          "gold_page": null,
+          "answerable": false,
+          "retrieved_pages": [
+            1,
+            7,
+            1,
+            6,
+            6
+          ],
+          "answer": "لم أجد إجابة عن هذا السؤال في المستند.",
+          "recall": {
+            "@1": null,
+            "@3": null,
+            "@5": null
+          },
+          "mrr": null,
+          "found": false,
+          "language": "ar",
+          "cited_page": null,
+          "quote": null
+        },
+        {
+          "id": "q18",
+          "question": "ما هي مدة إجازة الأمومة؟",
+          "gold_page": 4,
+          "answerable": true,
+          "retrieved_pages": [
+            4,
+            3,
+            2,
+            4,
+            3
+          ],
+          "answer": "تحسب الإجازة المرضية التي تتجاوز ثلاثة أيام من رصيد الإجازة السنوية إذا لم يقَّدم تقرير طبي معتمد.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "ar",
+          "cited_page": 4,
+          "quote": "تحسب الإجازة المرضية التي تتجاوز ثلاثة أيام من رصيد الإجازة السنوية إذا لم يقَّدم تقرير طبي معتمد."
+        },
+        {
+          "id": "q19",
+          "question": "كم يوم راحة مدفوعة الأجر يحصل عليها الموظف سنوياً؟",
+          "gold_page": 3,
+          "answerable": true,
+          "retrieved_pages": [
+            3,
+            4,
+            7,
+            3,
+            2
+          ],
+          "answer": "يستحق الموظف إجازة سنوية مدفوعة الأجر مقدارها ثلاثون (٣٠) يومًا لكل سنة خدمة كاملة.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "ar",
+          "cited_page": 3,
+          "quote": "يستحق الموظف إجازة سنوية مدفوعة الأجر مقدارها ثلاثون (٣٠) يومًا لكل سنة خدمة كاملة."
+        },
+        {
+          "id": "q20",
+          "question": "هل يمكنني العمل من المنزل؟",
+          "gold_page": 2,
+          "answerable": true,
+          "retrieved_pages": [
+            2,
+            2,
+            2,
+            1,
+            7
+          ],
+          "answer": "ساعات العمل الرسمية من التاسعة صباحًا حتى الخامسة مساًء، من الأحد إلى الخميس، ويوم الجمعة عطلة أسبوعية.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "ar",
+          "cited_page": 2,
+          "quote": "ساعات العمل الرسمية من التاسعة صباحًا حتى الخامسة مساًء، من الأحد إلى الخميس، ويوم الجمعة عطلة أسبوعية."
+        },
+        {
+          "id": "q21",
+          "question": "ما هو الحد المسموح لسعر تذكرة الطيران؟",
+          "gold_page": null,
+          "answerable": false,
+          "retrieved_pages": [
+            7,
+            3,
+            1,
+            6,
+            2
+          ],
+          "answer": "لم أجد إجابة عن هذا السؤال في المستند.",
+          "recall": {
+            "@1": null,
+            "@3": null,
+            "@5": null
+          },
+          "mrr": null,
+          "found": false,
+          "language": "ar",
+          "cited_page": null,
+          "quote": null
+        }
+      ]
     },
-    {
-      "id": "q02",
-      "question": "ما الحد الأقصى لأيام الإجازة التي يمكن ترحيلها إلى السنة التالية؟",
-      "gold_page": 3,
-      "answerable": true,
-      "retrieved_pages": [
-        3,
-        4,
-        3,
-        7,
-        4
-      ],
-      "answer": "لا يجوز ترحيل أكثر من خمسة (٥) أيام إلى السنة التالية، وُتلغى الأيام الزائدة دون تعويض.",
-      "recall": {
-        "@1": 1,
-        "@3": 1,
-        "@5": 1
+    "en": {
+      "summary": {
+        "document": "data/sample/nile_hr_policy_en.pdf",
+        "language": "en",
+        "document_language": "en",
+        "pages": 7,
+        "chunks": 16,
+        "extractor": "poppler",
+        "questions": 21,
+        "answerable": 17,
+        "recall": {
+          "@1": 1.0,
+          "@3": 1.0,
+          "@5": 1.0
+        },
+        "mrr": 1.0,
+        "citation_page_accuracy": 1.0,
+        "abstention_accuracy": 1.0,
+        "index_build_ms": 11.6
       },
-      "mrr": 1.0,
-      "found": true,
-      "cited_page": 3,
-      "quote": "لا يجوز ترحيل أكثر من خمسة (٥) أيام إلى السنة التالية، وُتلغى الأيام الزائدة دون تعويض."
-    },
-    {
-      "id": "q03",
-      "question": "قبل كم يوم يجب تقديم طلب الإجازة السنوية؟",
-      "gold_page": 3,
-      "answerable": true,
-      "retrieved_pages": [
-        3,
-        4,
-        4,
-        7,
-        3
-      ],
-      "answer": "يجب تقديم طلب الإجازة السنوية قبل أربعة عشر (١٤) يومًا على الأقل من تاريخ البدء.",
-      "recall": {
-        "@1": 1,
-        "@3": 1,
-        "@5": 1
-      },
-      "mrr": 1.0,
-      "found": true,
-      "cited_page": 3,
-      "quote": "يجب تقديم طلب الإجازة السنوية قبل أربعة عشر (١٤) يومًا على الأقل من تاريخ البدء."
-    },
-    {
-      "id": "q04",
-      "question": "كم يوماً يمكنني العمل عن بعد في الأسبوع؟",
-      "gold_page": 2,
-      "answerable": true,
-      "retrieved_pages": [
-        2,
-        2,
-        1,
-        2,
-        3
-      ],
-      "answer": "يسمح للموظف بالعمل عن بعد لمدة ثلاثة أيام في الأسبوع بشرط موافقة المدير المباشر مسبقًا.",
-      "recall": {
-        "@1": 1,
-        "@3": 1,
-        "@5": 1
-      },
-      "mrr": 1.0,
-      "found": true,
-      "cited_page": 2,
-      "quote": "يسمح للموظف بالعمل عن بعد لمدة ثلاثة أيام في الأسبوع بشرط موافقة المدير المباشر مسبقًا."
-    },
-    {
-      "id": "q05",
-      "question": "ما هي ساعات العمل الرسمية؟",
-      "gold_page": 2,
-      "answerable": true,
-      "retrieved_pages": [
-        2,
-        2,
-        2,
-        5,
-        1
-      ],
-      "answer": "ساعات العمل الرسمية من التاسعة صباحًا حتى الخامسة مساًء، من الأحد إلى الخميس، ويوم الجمعة عطلة أسبوعية.",
-      "recall": {
-        "@1": 1,
-        "@3": 1,
-        "@5": 1
-      },
-      "mrr": 1.0,
-      "found": true,
-      "cited_page": 2,
-      "quote": "ساعات العمل الرسمية من التاسعة صباحًا حتى الخامسة مساًء، من الأحد إلى الخميس، ويوم الجمعة عطلة أسبوعية."
-    },
-    {
-      "id": "q06",
-      "question": "متى تبدأ ساعات العمل في شهر رمضان؟",
-      "gold_page": 2,
-      "answerable": true,
-      "retrieved_pages": [
-        2,
-        2,
-        2,
-        5,
-        1
-      ],
-      "answer": "في شهر رمضان تبدأ ساعات العمل في العاشرة صباحًا وتنتهي في الثانية بعد الظهر.",
-      "recall": {
-        "@1": 1,
-        "@3": 1,
-        "@5": 1
-      },
-      "mrr": 1.0,
-      "found": true,
-      "cited_page": 2,
-      "quote": "في شهر رمضان تبدأ ساعات العمل في العاشرة صباحًا وتنتهي في الثانية بعد الظهر."
-    },
-    {
-      "id": "q07",
-      "question": "خلال كم ساعة يجب الإبلاغ عن حادث أمني؟",
-      "gold_page": 6,
-      "answerable": true,
-      "retrieved_pages": [
-        6,
-        4,
-        5,
-        7,
-        2
-      ],
-      "answer": "يجب الإبلاغ عن أي حادث أمني أو اشتباه في تسريب بيانات إلى فريق أمن المعلومات خلال أربع",
-      "recall": {
-        "@1": 1,
-        "@3": 1,
-        "@5": 1
-      },
-      "mrr": 1.0,
-      "found": true,
-      "cited_page": 6,
-      "quote": "يجب الإبلاغ عن أي حادث أمني أو اشتباه في تسريب بيانات إلى فريق أمن المعلومات خلال أربع"
-    },
-    {
-      "id": "q08",
-      "question": "كم حرفاً يجب أن تتكون منه كلمة المرور؟",
-      "gold_page": 6,
-      "answerable": true,
-      "retrieved_pages": [
-        6,
-        2,
-        7,
-        4,
-        5
-      ],
-      "answer": "يجب أن تتكّو ن كلمة المرور من أربعة عشر (١٤) حرفًا على الأقل وأن تغَّير كل تسعين (٩٠) يومًا.",
-      "recall": {
-        "@1": 1,
-        "@3": 1,
-        "@5": 1
-      },
-      "mrr": 1.0,
-      "found": true,
-      "cited_page": 6,
-      "quote": "يجب أن تتكّو ن كلمة المرور من أربعة عشر (١٤) حرفًا على الأقل وأن تغَّير كل تسعين (٩٠) يومًا."
-    },
-    {
-      "id": "q09",
-      "question": "ما سقف مصروفات السفر المحلي؟",
-      "gold_page": 5,
-      "answerable": true,
-      "retrieved_pages": [
-        5,
-        5,
-        5,
-        3,
-        6
-      ],
-      "answer": "سقف مصروفات السفر المحلي خمسة آلاف (٥٠٠٠) جنيه مصري لكل رحلة، ويشمل ذلك الإقامة",
-      "recall": {
-        "@1": 1,
-        "@3": 1,
-        "@5": 1
-      },
-      "mrr": 1.0,
-      "found": true,
-      "cited_page": 5,
-      "quote": "سقف مصروفات السفر المحلي خمسة آلاف (٥٠٠٠) جنيه مصري لكل رحلة، ويشمل ذلك الإقامة"
-    },
-    {
-      "id": "q10",
-      "question": "كم بدل الإقامة في القاهرة الكبرى لليلة الواحدة؟",
-      "gold_page": 5,
-      "answerable": true,
-      "retrieved_pages": [
-        5,
-        5,
-        2,
-        6,
-        4
-      ],
-      "answer": "يصرف بدل الإقامة في القاهرة الكبرى بمقدار ألف (١٠٠٠) جنيه لليلة الواحدة.",
-      "recall": {
-        "@1": 1,
-        "@3": 1,
-        "@5": 1
-      },
-      "mrr": 1.0,
-      "found": true,
-      "cited_page": 5,
-      "quote": "يصرف بدل الإقامة في القاهرة الكبرى بمقدار ألف (١٠٠٠) جنيه لليلة الواحدة."
-    },
-    {
-      "id": "q11",
-      "question": "كم مدة إجازة الوضع؟",
-      "gold_page": 4,
-      "answerable": true,
-      "retrieved_pages": [
-        4,
-        4,
-        3,
-        2,
-        3
-      ],
-      "answer": "تستحق الموظفة إجازة وضع مدتها تسعون (٩٠) يومًا مدفوعة الأجر.",
-      "recall": {
-        "@1": 1,
-        "@3": 1,
-        "@5": 1
-      },
-      "mrr": 1.0,
-      "found": true,
-      "cited_page": 4,
-      "quote": "تستحق الموظفة إجازة وضع مدتها تسعون (٩٠) يومًا مدفوعة الأجر."
-    },
-    {
-      "id": "q12",
-      "question": "كم عدد أيام إجازة الزواج؟",
-      "gold_page": 4,
-      "answerable": true,
-      "retrieved_pages": [
-        4,
-        3,
-        3,
-        4,
-        2
-      ],
-      "answer": "تمنح إجازة زواج سبعة أيام تستخدم خلال ثلاثة أشهر من تاريخ العقد.",
-      "recall": {
-        "@1": 1,
-        "@3": 1,
-        "@5": 1
-      },
-      "mrr": 1.0,
-      "found": true,
-      "cited_page": 4,
-      "quote": "تمنح إجازة زواج سبعة أيام تستخدم خلال ثلاثة أشهر من تاريخ العقد."
-    },
-    {
-      "id": "q13",
-      "question": "ما ميزانية التدريب السنوية لكل موظف؟",
-      "gold_page": 7,
-      "answerable": true,
-      "retrieved_pages": [
-        7,
-        3,
-        7,
-        3,
-        5
-      ],
-      "answer": "رصدت الشركة ميزانية سنوية للتدريب مقدارها عشرة آلاف (١٠٠٠٠) جنيه لكل موظف.",
-      "recall": {
-        "@1": 1,
-        "@3": 1,
-        "@5": 1
-      },
-      "mrr": 1.0,
-      "found": true,
-      "cited_page": 7,
-      "quote": "رصدت الشركة ميزانية سنوية للتدريب مقدارها عشرة آلاف (١٠٠٠٠) جنيه لكل موظف."
-    },
-    {
-      "id": "q14",
-      "question": "كيف أتواصل مع إدارة الموارد البشرية؟",
-      "gold_page": 7,
-      "answerable": true,
-      "retrieved_pages": [
-        7,
-        1,
-        7,
-        2,
-        1
-      ],
-      "answer": "للاستفسار عن أي بند في هذا الدليلُ، يرجى التواصل مع إدارة الموارد البشرية على البريد hr@nile-tech.example أو على الرقم .١٩٨٧٦",
-      "recall": {
-        "@1": 1,
-        "@3": 1,
-        "@5": 1
-      },
-      "mrr": 1.0,
-      "found": true,
-      "cited_page": 7,
-      "quote": "للاستفسار عن أي بند في هذا الدليلُ، يرجى التواصل مع إدارة الموارد البشرية على البريد hr@nile-tech.example أو على الرقم .١٩٨٧٦"
-    },
-    {
-      "id": "q15",
-      "question": "ما هي عاصمة اليابان؟",
-      "gold_page": null,
-      "answerable": false,
-      "retrieved_pages": [
-        3,
-        4,
-        6,
-        2,
-        1
-      ],
-      "answer": "لم أجد إجابة عن هذا السؤال في المستند.",
-      "recall": {
-        "@1": null,
-        "@3": null,
-        "@5": null
-      },
-      "mrr": null,
-      "found": false,
-      "cited_page": null,
-      "quote": null
-    },
-    {
-      "id": "q16",
-      "question": "كم سعر برميل النفط اليوم؟",
-      "gold_page": null,
-      "answerable": false,
-      "retrieved_pages": [
-        1,
-        1,
-        2,
-        3,
-        6
-      ],
-      "answer": "لم أجد إجابة عن هذا السؤال في المستند.",
-      "recall": {
-        "@1": null,
-        "@3": null,
-        "@5": null
-      },
-      "mrr": null,
-      "found": false,
-      "cited_page": null,
-      "quote": null
-    },
-    {
-      "id": "q17",
-      "question": "هل تسمح الشركة باصطحاب الحيوانات الأليفة إلى المكتب؟",
-      "gold_page": null,
-      "answerable": false,
-      "retrieved_pages": [
-        1,
-        7,
-        1,
-        6,
-        6
-      ],
-      "answer": "لم أجد إجابة عن هذا السؤال في المستند.",
-      "recall": {
-        "@1": null,
-        "@3": null,
-        "@5": null
-      },
-      "mrr": null,
-      "found": false,
-      "cited_page": null,
-      "quote": null
-    },
-    {
-      "id": "q18",
-      "question": "ما هي مدة إجازة الأمومة؟",
-      "gold_page": 4,
-      "answerable": true,
-      "retrieved_pages": [
-        4,
-        3,
-        2,
-        4,
-        3
-      ],
-      "answer": "تحسب الإجازة المرضية التي تتجاوز ثلاثة أيام من رصيد الإجازة السنوية إذا لم يقَّدم تقرير طبي معتمد.",
-      "recall": {
-        "@1": 1,
-        "@3": 1,
-        "@5": 1
-      },
-      "mrr": 1.0,
-      "found": true,
-      "cited_page": 4,
-      "quote": "تحسب الإجازة المرضية التي تتجاوز ثلاثة أيام من رصيد الإجازة السنوية إذا لم يقَّدم تقرير طبي معتمد."
-    },
-    {
-      "id": "q19",
-      "question": "كم يوم راحة مدفوعة الأجر يحصل عليها الموظف سنوياً؟",
-      "gold_page": 3,
-      "answerable": true,
-      "retrieved_pages": [
-        3,
-        4,
-        7,
-        3,
-        2
-      ],
-      "answer": "يستحق الموظف إجازة سنوية مدفوعة الأجر مقدارها ثلاثون (٣٠) يومًا لكل سنة خدمة كاملة.",
-      "recall": {
-        "@1": 1,
-        "@3": 1,
-        "@5": 1
-      },
-      "mrr": 1.0,
-      "found": true,
-      "cited_page": 3,
-      "quote": "يستحق الموظف إجازة سنوية مدفوعة الأجر مقدارها ثلاثون (٣٠) يومًا لكل سنة خدمة كاملة."
-    },
-    {
-      "id": "q20",
-      "question": "هل يمكنني العمل من المنزل؟",
-      "gold_page": 2,
-      "answerable": true,
-      "retrieved_pages": [
-        2,
-        2,
-        2,
-        1,
-        7
-      ],
-      "answer": "ساعات العمل الرسمية من التاسعة صباحًا حتى الخامسة مساًء، من الأحد إلى الخميس، ويوم الجمعة عطلة أسبوعية.",
-      "recall": {
-        "@1": 1,
-        "@3": 1,
-        "@5": 1
-      },
-      "mrr": 1.0,
-      "found": true,
-      "cited_page": 2,
-      "quote": "ساعات العمل الرسمية من التاسعة صباحًا حتى الخامسة مساًء، من الأحد إلى الخميس، ويوم الجمعة عطلة أسبوعية."
-    },
-    {
-      "id": "q21",
-      "question": "ما هو الحد المسموح لسعر تذكرة الطيران؟",
-      "gold_page": null,
-      "answerable": false,
-      "retrieved_pages": [
-        7,
-        1,
-        3,
-        6,
-        2
-      ],
-      "answer": "لم أجد إجابة عن هذا السؤال في المستند.",
-      "recall": {
-        "@1": null,
-        "@3": null,
-        "@5": null
-      },
-      "mrr": null,
-      "found": false,
-      "cited_page": null,
-      "quote": null
+      "rows": [
+        {
+          "id": "q01",
+          "question": "How many days of annual leave does an employee get?",
+          "gold_page": 3,
+          "answerable": true,
+          "retrieved_pages": [
+            3,
+            3,
+            4,
+            4,
+            7
+          ],
+          "answer": "An employee earns paid annual leave of thirty (30) days for each completed year of service.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "en",
+          "cited_page": 3,
+          "quote": "An employee earns paid annual leave of thirty (30) days for each completed year of service."
+        },
+        {
+          "id": "q02",
+          "question": "What is the maximum number of leave days that can be carried into the next year?",
+          "gold_page": 3,
+          "answerable": true,
+          "retrieved_pages": [
+            3,
+            3,
+            4,
+            4,
+            1
+          ],
+          "answer": "No more than five (5) days may be carried into the next year, and any days beyond that are cancelled without compensation.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "en",
+          "cited_page": 3,
+          "quote": "No more than five (5) days may be carried into the next year, and any days beyond that are cancelled without compensation."
+        },
+        {
+          "id": "q03",
+          "question": "How many days in advance must an annual leave request be submitted?",
+          "gold_page": 3,
+          "answerable": true,
+          "retrieved_pages": [
+            3,
+            4,
+            4,
+            7,
+            3
+          ],
+          "answer": "An annual leave request must be submitted at least fourteen (14) days before the start date.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "en",
+          "cited_page": 3,
+          "quote": "An annual leave request must be submitted at least fourteen (14) days before the start date."
+        },
+        {
+          "id": "q04",
+          "question": "How many days a week can I work remotely?",
+          "gold_page": 2,
+          "answerable": true,
+          "retrieved_pages": [
+            2,
+            2,
+            2,
+            7,
+            3
+          ],
+          "answer": "An employee may work remotely for up to three days a week with prior approval from their direct manager.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "en",
+          "cited_page": 2,
+          "quote": "An employee may work remotely for up to three days a week with prior approval from their direct manager."
+        },
+        {
+          "id": "q05",
+          "question": "What are the official working hours?",
+          "gold_page": 2,
+          "answerable": true,
+          "retrieved_pages": [
+            2,
+            2,
+            1,
+            5,
+            6
+          ],
+          "answer": "Official working hours are 9am to 5pm, Sunday to Thursday.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "en",
+          "cited_page": 2,
+          "quote": "Official working hours are 9am to 5pm, Sunday to Thursday."
+        },
+        {
+          "id": "q06",
+          "question": "When do working hours start during Ramadan?",
+          "gold_page": 2,
+          "answerable": true,
+          "retrieved_pages": [
+            2,
+            2,
+            3,
+            6,
+            3
+          ],
+          "answer": "During Ramadan, working hours start at 10am and end at 2pm.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "en",
+          "cited_page": 2,
+          "quote": "During Ramadan, working hours start at 10am and end at 2pm."
+        },
+        {
+          "id": "q07",
+          "question": "How many hours do I have to report a security incident?",
+          "gold_page": 6,
+          "answerable": true,
+          "retrieved_pages": [
+            6,
+            4,
+            5,
+            2,
+            2
+          ],
+          "answer": "Any security incident, or suspected data leak, must be reported to the information security team within twenty-four (24) hours of discovery.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "en",
+          "cited_page": 6,
+          "quote": "Any security incident, or suspected data leak, must be reported to the information security team within twenty-four (24) hours of discovery."
+        },
+        {
+          "id": "q08",
+          "question": "How long must a password be?",
+          "gold_page": 6,
+          "answerable": true,
+          "retrieved_pages": [
+            6,
+            5,
+            2,
+            2,
+            4
+          ],
+          "answer": "A password must be at least fourteen (14) characters long and must be changed every ninety (90) days.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "en",
+          "cited_page": 6,
+          "quote": "A password must be at least fourteen (14) characters long and must be changed every ninety (90) days."
+        },
+        {
+          "id": "q09",
+          "question": "What is the cap on domestic travel expenses?",
+          "gold_page": 5,
+          "answerable": true,
+          "retrieved_pages": [
+            5,
+            5,
+            3,
+            7,
+            1
+          ],
+          "answer": "The cap on domestic travel expenses is 5000 Egyptian pounds per trip, covering accommodation and transport.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "en",
+          "cited_page": 5,
+          "quote": "The cap on domestic travel expenses is 5000 Egyptian pounds per trip, covering accommodation and transport."
+        },
+        {
+          "id": "q10",
+          "question": "How much is the accommodation allowance in Greater Cairo per night?",
+          "gold_page": 5,
+          "answerable": true,
+          "retrieved_pages": [
+            5,
+            5,
+            2,
+            6,
+            3
+          ],
+          "answer": "The accommodation allowance in Greater Cairo is 1000 Egyptian pounds per night.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "en",
+          "cited_page": 5,
+          "quote": "The accommodation allowance in Greater Cairo is 1000 Egyptian pounds per night."
+        },
+        {
+          "id": "q11",
+          "question": "How long is maternity leave?",
+          "gold_page": 4,
+          "answerable": true,
+          "retrieved_pages": [
+            4,
+            6,
+            3,
+            4,
+            3
+          ],
+          "answer": "A female employee is entitled to ninety (90) days of paid maternity leave.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "en",
+          "cited_page": 4,
+          "quote": "A female employee is entitled to ninety (90) days of paid maternity leave."
+        },
+        {
+          "id": "q12",
+          "question": "How many days of marriage leave are granted?",
+          "gold_page": 4,
+          "answerable": true,
+          "retrieved_pages": [
+            4,
+            3,
+            3,
+            4,
+            2
+          ],
+          "answer": "Marriage leave of seven days is granted and must be used within three months of the marriage contract.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "en",
+          "cited_page": 4,
+          "quote": "Marriage leave of seven days is granted and must be used within three months of the marriage contract."
+        },
+        {
+          "id": "q13",
+          "question": "What is the annual training budget per employee?",
+          "gold_page": 7,
+          "answerable": true,
+          "retrieved_pages": [
+            7,
+            3,
+            7,
+            3,
+            1
+          ],
+          "answer": "The company sets an annual training budget of 10000 Egyptian pounds per employee.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "en",
+          "cited_page": 7,
+          "quote": "The company sets an annual training budget of 10000 Egyptian pounds per employee."
+        },
+        {
+          "id": "q14",
+          "question": "How do I contact the HR department?",
+          "gold_page": 7,
+          "answerable": true,
+          "retrieved_pages": [
+            7,
+            7,
+            1,
+            2,
+            1
+          ],
+          "answer": "For any question about this handbook, contact the HR department at hr@niletech.example or on 19876.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "en",
+          "cited_page": 7,
+          "quote": "For any question about this handbook, contact the HR department at hr@niletech.example or on 19876."
+        },
+        {
+          "id": "q15",
+          "question": "What is the capital of Japan?",
+          "gold_page": null,
+          "answerable": false,
+          "retrieved_pages": [
+            3,
+            5,
+            1,
+            7,
+            1
+          ],
+          "answer": "No answer found in this document.",
+          "recall": {
+            "@1": null,
+            "@3": null,
+            "@5": null
+          },
+          "mrr": null,
+          "found": false,
+          "language": "en",
+          "cited_page": null,
+          "quote": null
+        },
+        {
+          "id": "q16",
+          "question": "What is the price of a barrel of oil today?",
+          "gold_page": null,
+          "answerable": false,
+          "retrieved_pages": [
+            4,
+            3,
+            3,
+            5,
+            2
+          ],
+          "answer": "No answer found in this document.",
+          "recall": {
+            "@1": null,
+            "@3": null,
+            "@5": null
+          },
+          "mrr": null,
+          "found": false,
+          "language": "en",
+          "cited_page": null,
+          "quote": null
+        },
+        {
+          "id": "q17",
+          "question": "Are pets permitted in the office?",
+          "gold_page": null,
+          "answerable": false,
+          "retrieved_pages": [
+            2,
+            1,
+            3,
+            5,
+            5
+          ],
+          "answer": "No answer found in this document.",
+          "recall": {
+            "@1": null,
+            "@3": null,
+            "@5": null
+          },
+          "mrr": null,
+          "found": false,
+          "language": "en",
+          "cited_page": null,
+          "quote": null
+        },
+        {
+          "id": "q18",
+          "question": "How much paid maternity leave is available to a new mother?",
+          "gold_page": 4,
+          "answerable": true,
+          "retrieved_pages": [
+            4,
+            3,
+            2,
+            4,
+            3
+          ],
+          "answer": "A female employee is entitled to ninety (90) days of paid maternity leave.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "en",
+          "cited_page": 4,
+          "quote": "A female employee is entitled to ninety (90) days of paid maternity leave."
+        },
+        {
+          "id": "q19",
+          "question": "How much paid time off do employees get each year?",
+          "gold_page": 3,
+          "answerable": true,
+          "retrieved_pages": [
+            3,
+            1,
+            2,
+            3,
+            4
+          ],
+          "answer": "An employee earns paid annual leave of thirty (30) days for each completed year of service.",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "en",
+          "cited_page": 3,
+          "quote": "An employee earns paid annual leave of thirty (30) days for each completed year of service."
+        },
+        {
+          "id": "q20",
+          "question": "Can I work from home?",
+          "gold_page": 2,
+          "answerable": true,
+          "retrieved_pages": [
+            2,
+            2,
+            7,
+            2,
+            3
+          ],
+          "answer": "Working hours and remote work",
+          "recall": {
+            "@1": 1,
+            "@3": 1,
+            "@5": 1
+          },
+          "mrr": 1.0,
+          "found": true,
+          "language": "en",
+          "cited_page": 2,
+          "quote": "Working hours and remote work"
+        },
+        {
+          "id": "q21",
+          "question": "What is the maximum price allowed for a flight ticket?",
+          "gold_page": null,
+          "answerable": false,
+          "retrieved_pages": [
+            6,
+            5,
+            2,
+            4,
+            1
+          ],
+          "answer": "No answer found in this document.",
+          "recall": {
+            "@1": null,
+            "@3": null,
+            "@5": null
+          },
+          "mrr": null,
+          "found": false,
+          "language": "en",
+          "cited_page": null,
+          "quote": null
+        }
+      ]
     }
-  ]
+  },
+  "mixed_corpus": {
+    "ar": {
+      "questions": 21,
+      "answerable": 17,
+      "document_routing_accuracy": 1.0,
+      "citation_page_accuracy": 1.0,
+      "abstention_accuracy": 1.0,
+      "documents": [
+        "nile_hr_policy_ar.pdf",
+        "nile_hr_policy_en.pdf"
+      ],
+      "rows": [
+        {
+          "id": "q01",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_ar.pdf",
+          "cited_page": 3,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q02",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_ar.pdf",
+          "cited_page": 3,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q03",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_ar.pdf",
+          "cited_page": 3,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q04",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_ar.pdf",
+          "cited_page": 2,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q05",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_ar.pdf",
+          "cited_page": 2,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q06",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_ar.pdf",
+          "cited_page": 2,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q07",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_ar.pdf",
+          "cited_page": 6,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q08",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_ar.pdf",
+          "cited_page": 6,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q09",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_ar.pdf",
+          "cited_page": 5,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q10",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_ar.pdf",
+          "cited_page": 5,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q11",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_ar.pdf",
+          "cited_page": 4,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q12",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_ar.pdf",
+          "cited_page": 4,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q13",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_ar.pdf",
+          "cited_page": 7,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q14",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_ar.pdf",
+          "cited_page": 7,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q15",
+          "answerable": false,
+          "found": false,
+          "cited_document": null,
+          "cited_page": null,
+          "right_document": false,
+          "right_page": false
+        },
+        {
+          "id": "q16",
+          "answerable": false,
+          "found": false,
+          "cited_document": null,
+          "cited_page": null,
+          "right_document": false,
+          "right_page": false
+        },
+        {
+          "id": "q17",
+          "answerable": false,
+          "found": false,
+          "cited_document": null,
+          "cited_page": null,
+          "right_document": false,
+          "right_page": false
+        },
+        {
+          "id": "q18",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_ar.pdf",
+          "cited_page": 4,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q19",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_ar.pdf",
+          "cited_page": 3,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q20",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_ar.pdf",
+          "cited_page": 2,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q21",
+          "answerable": false,
+          "found": false,
+          "cited_document": null,
+          "cited_page": null,
+          "right_document": false,
+          "right_page": false
+        }
+      ]
+    },
+    "en": {
+      "questions": 21,
+      "answerable": 17,
+      "document_routing_accuracy": 1.0,
+      "citation_page_accuracy": 1.0,
+      "abstention_accuracy": 1.0,
+      "documents": [
+        "nile_hr_policy_ar.pdf",
+        "nile_hr_policy_en.pdf"
+      ],
+      "rows": [
+        {
+          "id": "q01",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_en.pdf",
+          "cited_page": 3,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q02",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_en.pdf",
+          "cited_page": 3,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q03",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_en.pdf",
+          "cited_page": 3,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q04",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_en.pdf",
+          "cited_page": 2,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q05",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_en.pdf",
+          "cited_page": 2,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q06",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_en.pdf",
+          "cited_page": 2,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q07",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_en.pdf",
+          "cited_page": 6,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q08",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_en.pdf",
+          "cited_page": 6,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q09",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_en.pdf",
+          "cited_page": 5,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q10",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_en.pdf",
+          "cited_page": 5,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q11",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_en.pdf",
+          "cited_page": 4,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q12",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_en.pdf",
+          "cited_page": 4,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q13",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_en.pdf",
+          "cited_page": 7,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q14",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_en.pdf",
+          "cited_page": 7,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q15",
+          "answerable": false,
+          "found": false,
+          "cited_document": null,
+          "cited_page": null,
+          "right_document": false,
+          "right_page": false
+        },
+        {
+          "id": "q16",
+          "answerable": false,
+          "found": false,
+          "cited_document": null,
+          "cited_page": null,
+          "right_document": false,
+          "right_page": false
+        },
+        {
+          "id": "q17",
+          "answerable": false,
+          "found": false,
+          "cited_document": null,
+          "cited_page": null,
+          "right_document": false,
+          "right_page": false
+        },
+        {
+          "id": "q18",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_en.pdf",
+          "cited_page": 4,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q19",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_en.pdf",
+          "cited_page": 3,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q20",
+          "answerable": true,
+          "found": true,
+          "cited_document": "nile_hr_policy_en.pdf",
+          "cited_page": 2,
+          "right_document": true,
+          "right_page": true
+        },
+        {
+          "id": "q21",
+          "answerable": false,
+          "found": false,
+          "cited_document": null,
+          "cited_page": null,
+          "right_document": false,
+          "right_page": false
+        }
+      ]
+    }
+  }
 }

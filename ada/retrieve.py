@@ -1,9 +1,16 @@
-"""Retrieval: BM25 over Arabic words plus a character n-gram field.
+"""Retrieval: BM25 over words plus a character n-gram field, per document.
 
-No model, no API key, no vector database: two BM25 indexes over the same
-chunks, one on normalised word tokens and one on character trigrams. The
-trigram field catches spelling variation, broken ligatures and words split
-across a line break; the word field keeps the ranking precise.
+No model, no API key, no vector database: two BM25 indexes over the same chunks,
+one on normalised word tokens and one on character trigrams. The trigram field
+catches spelling variation, broken ligatures and words split across a line
+break; the word field keeps the ranking precise.
+
+Works the same for both languages. A chunk's tokens come from the same
+normaliser, which folds Arabic spelling variants and English plurals, and the
+stopword list covers both. The two scripts share almost no characters, so a
+token from one language cannot score in the other; the language tag on each
+chunk is used only to break ties in favour of the language the question was
+asked in.
 
 If sentence-transformers is installed the pipeline can add a dense field on top
 (see ``ada.optional``); the default path never needs it.
@@ -15,6 +22,7 @@ from collections import Counter
 from dataclasses import dataclass
 
 from .chunk import Chunk
+from .lang import dominant, matches
 from .normalize import char_ngrams, content_tokens, normalize, stem, tokenize
 
 K1 = 1.5
@@ -30,6 +38,7 @@ class Hit:
     word_score: float
     char_score: float
     coverage: float
+    language_match: bool = True
 
 
 class _BM25:
@@ -72,8 +81,8 @@ def _normalise_scores(scores: list[float]) -> list[float]:
     return [s / top for s in scores]
 
 
-class ArabicIndex:
-    """Searchable index over the chunks of one document."""
+class TextIndex:
+    """Searchable index over the chunks of one document, in either language."""
 
     def __init__(self, chunks: list[Chunk], embedder=None) -> None:
         if not chunks:
@@ -96,6 +105,7 @@ class ArabicIndex:
         query_norm = normalize(question)
         if not query_words and not query_norm:
             return []
+        question_language = dominant(question)
         word_scores = self._word_bm25.scores(query_words or tokenize(query_norm))
         char_scores = self._char_bm25.scores(char_ngrams(query_norm))
         word_norm = _normalise_scores(word_scores)
@@ -123,7 +133,11 @@ class ArabicIndex:
                     word_score=word_norm[i],
                     char_score=char_norm[i],
                     coverage=coverage,
+                    language_match=matches(self.chunks[i].language, question_language),
                 )
             )
-        hits.sort(key=lambda h: (h.score, h.coverage), reverse=True)
+        # language_match is the last key on purpose: it can only separate chunks
+        # that are already equal on score and coverage, so a single-language
+        # document ranks exactly as it did before.
+        hits.sort(key=lambda h: (h.score, h.coverage, h.language_match), reverse=True)
         return hits[:top_k]

@@ -2,8 +2,8 @@
 
 * ``maybe_embedder`` uses sentence-transformers for a dense retrieval field when
   the package is installed (set ``ADA_EMBEDDINGS=0`` to force it off).
-* ``maybe_generator`` rewrites the extracted span into a fluent Arabic answer
-  when an OpenAI-compatible endpoint and key are configured
+* ``maybe_generator`` rewrites the extracted span into a fluent answer in the
+  question's language when an OpenAI-compatible endpoint and key are configured
   (``OPENAI_API_KEY``, optionally ``ADA_LLM_BASE_URL`` / ``ADA_LLM_MODEL``).
 
 Neither is required: without them the assistant answers by quoting the best
@@ -17,6 +17,21 @@ from typing import Protocol
 DEFAULT_ST_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 DEFAULT_LLM_MODEL = "gpt-4o-mini"
 DEFAULT_LLM_BASE_URL = "https://api.openai.com/v1"
+
+PROMPTS = {
+    "ar": (
+        "أجب عن السؤال بالعربية اعتماداً على المقاطع التالية فقط. "
+        "لا تضف أي معلومة غير موجودة فيها. اذكر رقم الصفحة بين قوسين بعد كل جملة.\n\n"
+        "المقاطع:\n{context}\n\nالسؤال: {question}"
+    ),
+    "en": (
+        "Answer the question in English using only the excerpts below. "
+        "Do not add anything they do not contain. Put the page number in brackets "
+        "after each sentence.\n\nExcerpts:\n{context}\n\nQuestion: {question}"
+    ),
+}
+
+PAGE_LABEL = {"ar": "صفحة", "en": "page"}
 
 
 class Embedder(Protocol):
@@ -60,17 +75,14 @@ def maybe_generator():
     model = os.environ.get("ADA_LLM_MODEL", DEFAULT_LLM_MODEL)
     base_url = os.environ.get("ADA_LLM_BASE_URL", DEFAULT_LLM_BASE_URL).rstrip("/")
 
-    def generate(question: str, spans: list[tuple[int, str]]) -> str | None:
+    def generate(question: str, spans: list[tuple[int, str]], language: str = "ar") -> str | None:
         try:
             import requests
         except ImportError:  # pragma: no cover
             return None
-        context = "\n".join(f"[صفحة {page}] {text}" for page, text in spans)
-        prompt = (
-            "أجب عن السؤال بالعربية اعتماداً على المقاطع التالية فقط. "
-            "لا تضف أي معلومة غير موجودة فيها. اذكر رقم الصفحة بين قوسين بعد كل جملة.\n\n"
-            f"المقاطع:\n{context}\n\nالسؤال: {question}"
-        )
+        label = PAGE_LABEL.get(language, PAGE_LABEL["ar"])
+        context = "\n".join(f"[{label} {page}] {text}" for page, text in spans)
+        prompt = PROMPTS.get(language, PROMPTS["ar"]).format(context=context, question=question)
         try:
             response = requests.post(
                 f"{base_url}/chat/completions",

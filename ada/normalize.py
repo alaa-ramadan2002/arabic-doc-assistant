@@ -1,7 +1,9 @@
-"""Arabic text normalisation.
+"""Text normalisation for Arabic and English.
 
 Everything that touches text (indexing, the query, the citation offsets) goes
-through this module, so the same word written two different ways still matches:
+through this module, so the same word written two different ways still matches.
+
+Arabic:
 
 * alef forms are folded:  آ أ إ ٱ -> ا
 * taa marbuta folds to haa:  ة -> ه
@@ -15,9 +17,16 @@ through this module, so the same word written two different ways still matches:
   writers leave in the text layer) back to base letters
 * bidi control characters left behind by PDF extractors are stripped
 
-`normalize_with_offsets` also returns a map from every normalised character back
-to its position in the original string, which is how the answer keeps a citation
-that can be highlighted in the original page text.
+English:
+
+* lowercased, NFKC applied (which also expands typographic ligatures such as
+  U+FB01 to ``fi``)
+* a stopword list of its own, so English function words never reach the index
+* plural folding: ``policies`` -> ``policy``, ``employees`` -> ``employee``
+
+Both sides keep the same contract: ``normalize_with_offsets`` returns a map from
+every normalised character back to its position in the original string, which is
+how an answer keeps a citation that can be highlighted in the original page.
 """
 from __future__ import annotations
 
@@ -66,16 +75,30 @@ _PUNCT = {
     "\u2014": "-",
 }
 
-#: tokens that carry no retrieval signal on their own (normalised below)
-_RAW_STOPWORDS = """
+#: Arabic tokens that carry no retrieval signal on their own (normalised below)
+_ARABIC_STOPWORDS = """
     من في على الى عن مع هذا هذه ذلك تلك الذي التي الذين اللذين ما ماذا متى اين كيف كم
     هل لا لم لن قد كان كانت يكون تكون هو هي هم هن انا نحن انت انتم اي ايضا كل بعض
     بين عند لدى منذ حتى او ثم كما لكن بل غير سوف هناك حين بعد قبل خلال عبر حول
     نفس اجل بسبب ضمن دون ضد نحو وفق حسب عليه عليها فيه فيها منه منها به بها له لها
-    the a an of to in on for and or is are was were what which how when where who
+"""
+
+#: the same job for English; the contractions are already split by the tokeniser
+_ENGLISH_STOPWORDS = """
+    a an the and or but if then than that this these those there here
+    of to in on at by for with from into onto over under about above below
+    is are was were be been being am do does did done doing have has had having
+    i me my we our you your he him his she her it its they them their
+    what which who whom whose when where why how
+    can could should would will shall may might must
+    not no nor so as such too very just also only own same other any some
+    per each every all both few more most much many
+    up down out off again further once
+    s t d ll m re ve y
 """
 
 _TOKEN_RE = re.compile(r"[0-9a-z\u0620-\u06ff]+")
+_ARABIC_LETTER = re.compile(r"[\u0620-\u06ff]")
 
 
 def _map_char(ch: str) -> str:
@@ -137,15 +160,47 @@ def original_span(offsets: list[int], start: int, end: int) -> tuple[int, int]:
     return (offsets[start], offsets[end - 1] + 1)
 
 
-#: definite-article and preposition+article prefixes, stripped as light stemming
+#: Arabic definite-article and preposition+article prefixes, stripped as light stemming
 _PREFIXES = ("وال", "بال", "كال", "فال", "لل", "ال", "ل", "ب")
 
+#: English plural endings; the plural is folded back to the singular form
+_PLURAL_ES = ("ches", "shes", "sses", "xes", "zes", "ses")
+_PLURAL_S_PROTECTED = ("ss", "us", "is", "as")
 
-def stem(token: str) -> str:
+
+def _stem_arabic(token: str) -> str:
     """Strip a leading Arabic article so "الوضع" and "وضع" are the same term."""
     for prefix in _PREFIXES:
         if token.startswith(prefix) and len(token) - len(prefix) >= 3:
             return token[len(prefix):]
+    return token
+
+
+def _stem_english(token: str) -> str:
+    """Fold an English plural: "policies" -> "policy", "employees" -> "employee".
+
+    Deliberately conservative. Dropping -ing or -ed as well would fold "leaving"
+    onto "leav" and start merging words that mean different things, which costs
+    more precision than it buys, so only the plural is folded.
+    """
+    if len(token) < 4:
+        return token
+    if token.endswith("ies"):
+        return token[:-3] + "y"
+    for ending in _PLURAL_ES:
+        if token.endswith(ending):
+            return token[:-2]
+    if token.endswith("s") and not token.endswith(_PLURAL_S_PROTECTED):
+        return token[:-1]
+    return token
+
+
+def stem(token: str) -> str:
+    """Light stemming, dispatched on the script of ``token``."""
+    if _ARABIC_LETTER.search(token):
+        return _stem_arabic(token)
+    if token.isascii() and token[:1].isalpha():
+        return _stem_english(token)
     return token
 
 
@@ -180,4 +235,6 @@ def char_ngrams(text: str, n: int = 3) -> list[str]:
     return grams
 
 
-STOPWORDS = frozenset(normalize(word) for word in _RAW_STOPWORDS.split())
+STOPWORDS = frozenset(
+    normalize(word) for word in (_ARABIC_STOPWORDS + _ENGLISH_STOPWORDS).split()
+)

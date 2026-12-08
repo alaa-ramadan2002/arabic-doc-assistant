@@ -10,7 +10,8 @@ from pathlib import Path
 from .answer import Answer, build_answer
 from .chunk import build_chunks
 from .extract import ExtractedDocument, ExtractionError, extract_pdf
-from .retrieve import ArabicIndex
+from .lang import detect, dominant
+from .retrieve import TextIndex
 
 
 class DocumentNotFound(KeyError):
@@ -25,6 +26,7 @@ class DocumentInfo:
     chunks: int
     extractor: str
     bytes: int
+    language: str = "ar"
 
 
 class Assistant:
@@ -36,7 +38,7 @@ class Assistant:
     def __init__(self, embedder=None, generator=None) -> None:
         self._lock = threading.RLock()
         self._documents: dict[str, ExtractedDocument] = {}
-        self._indexes: dict[str, ArabicIndex] = {}
+        self._indexes: dict[str, TextIndex] = {}
         self._infos: dict[str, DocumentInfo] = {}
         self.embedder = embedder
         self.generator = generator
@@ -50,8 +52,8 @@ class Assistant:
             document = extract_pdf(data, filename)
             chunks = build_chunks(document)
             if not chunks:
-                raise ExtractionError("no readable Arabic text found in this PDF")
-            index = ArabicIndex(chunks, embedder=self.embedder)
+                raise ExtractionError("no readable Arabic or English text found in this PDF")
+            index = TextIndex(chunks, embedder=self.embedder)
             info = DocumentInfo(
                 id=doc_id,
                 name=filename,
@@ -59,6 +61,7 @@ class Assistant:
                 chunks=len(chunks),
                 extractor=document.extractor,
                 bytes=len(data),
+                language=detect(document.text),
             )
             self._documents[doc_id] = document
             self._indexes[doc_id] = index
@@ -86,7 +89,11 @@ class Assistant:
             all_hits = []
             for doc in targets:
                 all_hits.extend(self._indexes[doc].search(question, top_k=top_k))
-            all_hits.sort(key=lambda h: (h.score, h.coverage), reverse=True)
+            # Across documents, keep score order but let the language the
+            # question was asked in win a tie. The two scripts share no tokens,
+            # so a question in one language cannot score in the other anyway;
+            # this only decides near-ties inside a mixed-language corpus.
+            all_hits.sort(key=lambda h: (h.score, h.coverage, h.language_match), reverse=True)
             method = "+".join(sorted({self._indexes[d].retriever for d in targets}))
 
         latency = (time.perf_counter() - started) * 1000
@@ -109,6 +116,14 @@ class Assistant:
                 return self._infos[document_id]
             except KeyError:
                 raise DocumentNotFound(document_id) from None
+
+    def document_for_language(self, language: str) -> DocumentInfo | None:
+        """The first indexed document written in ``language``, if there is one."""
+        with self._lock:
+            for info in self._infos.values():
+                if info.language == language:
+                    return info
+            return None
 
     def page_text(self, document_id: str, page: int) -> str:
         with self._lock:

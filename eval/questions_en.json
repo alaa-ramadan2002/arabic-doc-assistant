@@ -1,0 +1,136 @@
+{
+  "document": "data/sample/nile_hr_policy_en.pdf",
+  "note": "English twin of questions_ar.json: the same 21 questions over the English sample, which states the same facts. gold_page is the page a human would cite. answerable=false means the document does not cover the question and the assistant must say so.",
+  "questions": [
+    {
+      "id": "q01",
+      "question": "How many days of annual leave does an employee get?",
+      "gold_page": 3,
+      "answerable": true
+    },
+    {
+      "id": "q02",
+      "question": "What is the maximum number of leave days that can be carried into the next year?",
+      "gold_page": 3,
+      "answerable": true
+    },
+    {
+      "id": "q03",
+      "question": "How many days in advance must an annual leave request be submitted?",
+      "gold_page": 3,
+      "answerable": true
+    },
+    {
+      "id": "q04",
+      "question": "How many days a week can I work remotely?",
+      "gold_page": 2,
+      "answerable": true
+    },
+    {
+      "id": "q05",
+      "question": "What are the official working hours?",
+      "gold_page": 2,
+      "answerable": true
+    },
+    {
+      "id": "q06",
+      "question": "When do working hours start during Ramadan?",
+      "gold_page": 2,
+      "answerable": true
+    },
+    {
+      "id": "q07",
+      "question": "How many hours do I have to report a security incident?",
+      "gold_page": 6,
+      "answerable": true
+    },
+    {
+      "id": "q08",
+      "question": "How long must a password be?",
+      "gold_page": 6,
+      "answerable": true
+    },
+    {
+      "id": "q09",
+      "question": "What is the cap on domestic travel expenses?",
+      "gold_page": 5,
+      "answerable": true
+    },
+    {
+      "id": "q10",
+      "question": "How much is the accommodation allowance in Greater Cairo per night?",
+      "gold_page": 5,
+      "answerable": true
+    },
+    {
+      "id": "q11",
+      "question": "How long is maternity leave?",
+      "gold_page": 4,
+      "answerable": true
+    },
+    {
+      "id": "q12",
+      "question": "How many days of marriage leave are granted?",
+      "gold_page": 4,
+      "answerable": true
+    },
+    {
+      "id": "q13",
+      "question": "What is the annual training budget per employee?",
+      "gold_page": 7,
+      "answerable": true
+    },
+    {
+      "id": "q14",
+      "question": "How do I contact the HR department?",
+      "gold_page": 7,
+      "answerable": true
+    },
+    {
+      "id": "q15",
+      "question": "What is the capital of Japan?",
+      "gold_page": null,
+      "answerable": false
+    },
+    {
+      "id": "q16",
+      "question": "What is the price of a barrel of oil today?",
+      "gold_page": null,
+      "answerable": false
+    },
+    {
+      "id": "q17",
+      "question": "Are pets permitted in the office?",
+      "gold_page": null,
+      "answerable": false
+    },
+    {
+      "id": "q18",
+      "question": "How much paid maternity leave is available to a new mother?",
+      "gold_page": 4,
+      "answerable": true,
+      "style": "paraphrase"
+    },
+    {
+      "id": "q19",
+      "question": "How much paid time off do employees get each year?",
+      "gold_page": 3,
+      "answerable": true,
+      "style": "paraphrase"
+    },
+    {
+      "id": "q20",
+      "question": "Can I work from home?",
+      "gold_page": 2,
+      "answerable": true,
+      "style": "paraphrase"
+    },
+    {
+      "id": "q21",
+      "question": "What is the maximum price allowed for a flight ticket?",
+      "gold_page": null,
+      "answerable": false,
+      "style": "paraphrase"
+    }
+  ]
+}

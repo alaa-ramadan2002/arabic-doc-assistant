@@ -3,13 +3,14 @@
 The default answer is extractive: the sentence that best matches the question,
 quoted verbatim, plus the document name, page number and character span it came
 from. If nothing in the document covers the question the assistant says so
-instead of guessing.
+instead of guessing, in the language the question was asked in.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 
 from .chunk import split_sentences
+from .lang import dominant
 from .normalize import content_tokens, normalize, stem, tokenize
 from .retrieve import Hit
 
@@ -20,6 +21,8 @@ MAX_CITATIONS = 3
 
 NOT_FOUND_AR = "لم أجد إجابة عن هذا السؤال في المستند."
 NOT_FOUND_EN = "No answer found in this document."
+
+NOT_FOUND = {"ar": NOT_FOUND_AR, "en": NOT_FOUND_EN}
 
 
 @dataclass(frozen=True)
@@ -41,6 +44,7 @@ class Answer:
     coverage: float = 0.0
     score: float = 0.0
     latency_ms: float = 0.0
+    language: str = "ar"
 
 
 def _best_sentence(hit: Hit, query_tokens: list[str]) -> tuple[str, int, int]:
@@ -79,28 +83,31 @@ def build_answer(
     latency_ms: float = 0.0,
 ) -> Answer:
     """Compose an answer from ranked hits."""
+    language = dominant(question)
     query_tokens = content_tokens(question)
     usable = [h for h in hits if h.coverage >= MIN_COVERAGE and h.word_score > 0]
     if not usable:
         return Answer(
             question=question,
             found=False,
-            text=NOT_FOUND_AR,
+            text=NOT_FOUND[language],
             citations=[],
             method=method,
             coverage=hits[0].coverage if hits else 0.0,
             score=hits[0].score if hits else 0.0,
             latency_ms=latency_ms,
+            language=language,
         )
 
     citations: list[Citation] = []
-    seen_pages: set[int] = set()
+    seen_pages: set[tuple[str, int]] = set()
     for hit in usable:
-        if hit.chunk.page in seen_pages:
+        key = (hit.chunk.document, hit.chunk.page)
+        if key in seen_pages:
             continue
         if citations and hit.coverage < MIN_SECONDARY_COVERAGE:
             continue
-        seen_pages.add(hit.chunk.page)
+        seen_pages.add(key)
         quote, start, end = _best_sentence(hit, query_tokens)
         citations.append(
             Citation(
@@ -119,7 +126,7 @@ def build_answer(
     text = primary.quote
     if generator is not None:
         generated = generator(
-            question, [(c.page, c.quote) for c in citations]
+            question, [(c.page, c.quote) for c in citations], language
         )
         if generated:
             text = generated
@@ -133,4 +140,5 @@ def build_answer(
         coverage=top.coverage,
         score=top.score,
         latency_ms=latency_ms,
+        language=language,
     )

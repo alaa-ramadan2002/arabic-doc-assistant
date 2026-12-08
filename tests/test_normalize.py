@@ -3,7 +3,13 @@ from __future__ import annotations
 
 import pytest
 
-from ada.normalize import content_tokens, normalize, normalize_with_offsets, original_span
+from ada.normalize import (
+    content_tokens,
+    normalize,
+    normalize_with_offsets,
+    original_span,
+    stem,
+)
 
 
 @pytest.mark.parametrize(
@@ -45,3 +51,31 @@ def test_content_tokens_drop_stopwords_and_articles() -> None:
     assert "سنويه" in tokens
     assert "موظف" in tokens
     assert "هي" not in tokens
+
+
+def test_english_ligatures_and_case_normalise() -> None:
+    assert normalize("\ufb01le") == "file"          # U+FB01 fi ligature from a PDF
+    assert normalize("EMPLOYEES Leave") == "employees leave"
+
+
+def test_english_plurals_fold() -> None:
+    assert stem("policies") == "policy"
+    assert stem("employees") == "employee"
+    assert stem("classes") == "class"
+    assert stem("days") == "day"
+
+
+def test_english_words_that_only_look_plural_are_left_alone() -> None:
+    assert stem("status") == "status"
+    assert stem("business") == "business"
+    assert stem("analysis") == "analysis"
+
+
+def test_english_stopwords_are_dropped() -> None:
+    assert content_tokens("the of and what is it") == []
+    assert content_tokens("How many policies do employees get?") == ["policy", "employee", "get"]
+
+
+def test_arabic_stemming_is_unchanged_by_the_english_rules() -> None:
+    assert stem("الاجازه") == "اجازه"
+    assert "اجازه" in content_tokens("ما هي الإجازة السنوية؟")
