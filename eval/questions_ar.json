@@ -1,0 +1,136 @@
+{
+  "document": "data/sample/nile_hr_policy_ar.pdf",
+  "note": "gold_page is the page a human would cite. answerable=false means the document does not cover the question and the assistant must say so.",
+  "questions": [
+    {
+      "id": "q01",
+      "question": "كم يوم إجازة سنوية يستحق الموظف؟",
+      "gold_page": 3,
+      "answerable": true
+    },
+    {
+      "id": "q02",
+      "question": "ما الحد الأقصى لأيام الإجازة التي يمكن ترحيلها إلى السنة التالية؟",
+      "gold_page": 3,
+      "answerable": true
+    },
+    {
+      "id": "q03",
+      "question": "قبل كم يوم يجب تقديم طلب الإجازة السنوية؟",
+      "gold_page": 3,
+      "answerable": true
+    },
+    {
+      "id": "q04",
+      "question": "كم يوماً يمكنني العمل عن بعد في الأسبوع؟",
+      "gold_page": 2,
+      "answerable": true
+    },
+    {
+      "id": "q05",
+      "question": "ما هي ساعات العمل الرسمية؟",
+      "gold_page": 2,
+      "answerable": true
+    },
+    {
+      "id": "q06",
+      "question": "متى تبدأ ساعات العمل في شهر رمضان؟",
+      "gold_page": 2,
+      "answerable": true
+    },
+    {
+      "id": "q07",
+      "question": "خلال كم ساعة يجب الإبلاغ عن حادث أمني؟",
+      "gold_page": 6,
+      "answerable": true
+    },
+    {
+      "id": "q08",
+      "question": "كم حرفاً يجب أن تتكون منه كلمة المرور؟",
+      "gold_page": 6,
+      "answerable": true
+    },
+    {
+      "id": "q09",
+      "question": "ما سقف مصروفات السفر المحلي؟",
+      "gold_page": 5,
+      "answerable": true
+    },
+    {
+      "id": "q10",
+      "question": "كم بدل الإقامة في القاهرة الكبرى لليلة الواحدة؟",
+      "gold_page": 5,
+      "answerable": true
+    },
+    {
+      "id": "q11",
+      "question": "كم مدة إجازة الوضع؟",
+      "gold_page": 4,
+      "answerable": true
+    },
+    {
+      "id": "q12",
+      "question": "كم عدد أيام إجازة الزواج؟",
+      "gold_page": 4,
+      "answerable": true
+    },
+    {
+      "id": "q13",
+      "question": "ما ميزانية التدريب السنوية لكل موظف؟",
+      "gold_page": 7,
+      "answerable": true
+    },
+    {
+      "id": "q14",
+      "question": "كيف أتواصل مع إدارة الموارد البشرية؟",
+      "gold_page": 7,
+      "answerable": true
+    },
+    {
+      "id": "q15",
+      "question": "ما هي عاصمة اليابان؟",
+      "gold_page": null,
+      "answerable": false
+    },
+    {
+      "id": "q16",
+      "question": "كم سعر برميل النفط اليوم؟",
+      "gold_page": null,
+      "answerable": false
+    },
+    {
+      "id": "q17",
+      "question": "هل تسمح الشركة باصطحاب الحيوانات الأليفة إلى المكتب؟",
+      "gold_page": null,
+      "answerable": false
+    },
+    {
+      "id": "q18",
+      "question": "ما هي مدة إجازة الأمومة؟",
+      "gold_page": 4,
+      "answerable": true,
+      "style": "paraphrase"
+    },
+    {
+      "id": "q19",
+      "question": "كم يوم راحة مدفوعة الأجر يحصل عليها الموظف سنوياً؟",
+      "gold_page": 3,
+      "answerable": true,
+      "style": "paraphrase"
+    },
+    {
+      "id": "q20",
+      "question": "هل يمكنني العمل من المنزل؟",
+      "gold_page": 2,
+      "answerable": true,
+      "style": "paraphrase"
+    },
+    {
+      "id": "q21",
+      "question": "ما هو الحد المسموح لسعر تذكرة الطيران؟",
+      "gold_page": null,
+      "answerable": false,
+      "style": "paraphrase"
+    }
+  ]
+}

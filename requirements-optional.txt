@@ -1,0 +1,4 @@
+# Only needed if you want the optional dense retrieval field or an LLM-written answer.
+# The default path (BM25 + Arabic normalisation) needs neither of these.
+sentence-transformers>=2.7
+requests>=2.31
